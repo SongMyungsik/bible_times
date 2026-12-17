@@ -1,0 +1,35 @@
+{
+    "name": "성경 연대기",
+    "short_name": "성경 연대기",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#2F5D62",
+    "theme_color": "#2F5D62",
+    "description": "천지창조부터 초대교회까지 성경의 사건을 연대표로 보는 앱",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

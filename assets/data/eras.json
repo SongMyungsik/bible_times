@@ -1,0 +1,13 @@
+[
+  {"id":"primeval","order":1,"name":"원역사","color":"#6C8EA4","period":"천지창조~바벨탑 (연대 불명)","books":["창세기 1~11장"],"summary":"창조, 타락, 홍수, 바벨탑까지 인류의 시작을 다루는 시대","keyPeople":["adam","noah"]},
+  {"id":"patriarchs","order":2,"name":"족장","color":"#C08A3E","period":"대략 BC 2100~1800년경 (학설에 따라 차이)","books":["창세기 12~50장"],"summary":"아브라함, 이삭, 야곱, 요셉을 통해 약속이 이어지고 이스라엘이 이집트로 내려가는 시대","keyPeople":["abraham","isaac","jacob","joseph"]},
+  {"id":"exodus_wilderness","order":3,"name":"출애굽·광야","color":"#B5523B","period":"출애굽에서 가나안 입성 직전까지 (광야 40년)","books":["출애굽기","레위기","민수기","신명기"],"summary":"모세의 인도로 이집트에서 나와 시내산에서 율법을 받고 광야를 지나는 시대","keyPeople":["moses","aaron","miriam"]},
+  {"id":"conquest_judges","order":4,"name":"정복·사사","color":"#7A8B4A","period":"가나안 정복~왕정 시작 전 (BC 1400~1050년경, 학설에 따라 차이)","books":["여호수아","사사기","룻기","사무엘상 1~7장"],"summary":"가나안 땅을 차지하고 사사들이 이스라엘을 다스리던 시대","keyPeople":["joshua","deborah","gideon","samson","samuel"]},
+  {"id":"united_kingdom","order":5,"name":"통일왕국","color":"#D4A62A","period":"BC 1050~930년경","books":["사무엘상 8장~사무엘하","열왕기상 1~11장","역대상","역대하 1~9장"],"summary":"사울, 다윗, 솔로몬이 이스라엘 열두 지파를 하나의 왕국으로 다스린 시대","keyPeople":["saul","david","solomon"]},
+  {"id":"divided_kingdom","order":6,"name":"분열왕국","color":"#8E5B3A","period":"BC 930~586년경 (북이스라엘 BC 722년 멸망)","books":["열왕기상 12장~열왕기하 25장","역대하 10~36장","이사야","호세아","아모스","요나","미가","나훔","하박국","스바냐"],"summary":"북이스라엘과 남유다로 나뉘어 선지자들이 활동하다가 앗수르와 바벨론에 의해 무너지는 시대","keyPeople":["rehoboam","jeroboam","elijah","isaiah","hezekiah","josiah"]},
+  {"id":"exile","order":7,"name":"포로","color":"#5E5A7D","period":"BC 586~538년경 (다니엘·에스겔의 활동은 586년 이전부터 시작)","books":["예레미야","예레미야애가","에스겔","다니엘"],"summary":"예루살렘이 무너지고 유다 백성이 바벨론에 포로로 끌려가 지내는 시대","keyPeople":["jeremiah","ezekiel","daniel"]},
+  {"id":"return","order":8,"name":"귀환·재건","color":"#3F8F7B","period":"BC 538~430년경","books":["에스라","느헤미야","에스더","학개","스가랴","말라기"],"summary":"페르시아 왕의 허락으로 포로에서 돌아와 성전과 성벽을 다시 세우는 시대","keyPeople":["zerubbabel","ezra","nehemiah","esther"]},
+  {"id":"intertestamental","order":9,"name":"신구약 중간기","color":"#8A8A8A","period":"BC 430년경~BC 6년경 (약 400년)","books":[],"summary":"성경 기록이 없는 약 400년 동안 페르시아, 헬라, 로마의 지배를 차례로 받는 시대","keyPeople":[]},
+  {"id":"jesus","order":10,"name":"예수님의 생애","color":"#4A7FB5","period":"BC 6~4년경 탄생~AD 30년경","books":["마태복음","마가복음","누가복음","요한복음"],"summary":"예수님의 탄생, 사역, 십자가와 부활이 이루어진 시대","keyPeople":["jesus","john_baptist","peter"]},
+  {"id":"early_church","order":11,"name":"초대교회","color":"#D2691E","period":"AD 30년경~100년경","books":["사도행전","로마서","고린도전후서","갈라디아서","에베소서","빌립보서","골로새서","데살로니가전후서","디모데전후서","디도서","빌레몬서","히브리서","야고보서","베드로전후서","요한1·2·3서","유다서","요한계시록"],"summary":"성령 강림 이후 교회가 예루살렘에서 로마 제국 전역으로 퍼져 가는 시대","keyPeople":["peter","paul","barnabas","john_apostle"]}
+]

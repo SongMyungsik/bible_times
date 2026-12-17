@@ -1,0 +1,22 @@
+{
+  "meta":{"chronology":"Thiele","note":"분열왕국 연대표의 선지자와 주변 제국. 왕의 자료는 kings.json에 있습니다. 연도는 음수가 기원전"},
+  "prophets":[
+    {"id":"elijah","name":"엘리야","kingdom":"north","start":-865,"end":-852,"approx":true,"kings":["ahab","ahaziah_israel"]},
+    {"id":"elisha","name":"엘리사","kingdom":"north","start":-852,"end":-797,"approx":true,"kings":["jehoram_israel","jehu","jehoahaz_israel","joash_israel"]},
+    {"id":"jonah","name":"요나","kingdom":"north","start":-782,"end":-753,"approx":true,"kings":["jeroboam_ii"]},
+    {"id":"amos","name":"아모스","kingdom":"north","start":-760,"end":-750,"approx":true,"kings":["jeroboam_ii","uzziah"]},
+    {"id":"hosea","name":"호세아","kingdom":"north","start":-755,"end":-715,"approx":true,"kings":["jeroboam_ii","uzziah","jotham","ahaz","hezekiah"]},
+    {"id":"isaiah","name":"이사야","kingdom":"south","start":-740,"end":-686,"approx":true,"kings":["uzziah","jotham","ahaz","hezekiah"]},
+    {"id":"micah","name":"미가","kingdom":"south","start":-735,"end":-700,"approx":true,"kings":["jotham","ahaz","hezekiah"]},
+    {"id":"nahum","name":"나훔","kingdom":"south","start":-663,"end":-612,"approx":true,"kings":[]},
+    {"id":"zephaniah","name":"스바냐","kingdom":"south","start":-640,"end":-620,"approx":true,"kings":["josiah"]},
+    {"id":"jeremiah","name":"예레미야","kingdom":"south","start":-627,"end":-585,"approx":true,"kings":["josiah","jehoahaz_judah","jehoiakim","jehoiachin","zedekiah"]},
+    {"id":"habakkuk","name":"하박국","kingdom":"south","start":-609,"end":-605,"approx":true,"kings":[]}
+  ],
+  "empires":[
+    {"id":"egypt","name":"이집트","rulers":[{"id":"shishak","name":"시삭","start":-945,"end":-924,"approx":true},{"id":"neco","name":"느고","start":-610,"end":-595}]},
+    {"id":"aram","name":"아람","rulers":[{"id":"hazael","name":"하사엘","start":-842,"end":-796,"approx":true},{"id":"rezin","name":"르신","start":-750,"end":-732,"approx":true}]},
+    {"id":"assyria","name":"앗수르","rulers":[{"id":"tiglath_pileser","name":"디글랏 빌레셀 3세","start":-745,"end":-727},{"id":"shalmaneser_v","name":"살만에셀 5세","start":-727,"end":-722},{"id":"sennacherib","name":"산헤립","start":-705,"end":-681}]},
+    {"id":"babylon","name":"바벨론","rulers":[{"id":"nebuchadnezzar","name":"느부갓네살","start":-605,"end":-562}]}
+  ]
+}

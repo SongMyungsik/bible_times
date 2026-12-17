@@ -125,6 +125,7 @@ class _OrderGamePageState extends State<OrderGamePage> {
     final Color color = _era?.color ?? Theme.of(context).colorScheme.primary;
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: 48,
         title: const Text('순서 맞추기'),
         backgroundColor: Color.alphaBlend(color.withAlpha(40), Colors.white),
         actions: <Widget>[
@@ -144,11 +145,13 @@ class _OrderGamePageState extends State<OrderGamePage> {
           children: <Widget>[
             _scopeChips(),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
               child: Text(
-                _checked ? _resultText() : '사건을 끌어서 먼저 일어난 일이 위로 오게 놓으세요.',
+                _checked ? _resultText() : '먼저 일어난 사건이 위로 오도록 끌어 놓으세요.',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 13,
                   fontWeight: _checked ? FontWeight.bold : FontWeight.normal,
                   color: _checked
                       ? (_score == _items.length
@@ -160,7 +163,7 @@ class _OrderGamePageState extends State<OrderGamePage> {
             ),
             Expanded(child: _list(color)),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
               child: _buttons(),
             ),
           ],
@@ -181,10 +184,10 @@ class _OrderGamePageState extends State<OrderGamePage> {
 
   Widget _scopeChips() {
     return SizedBox(
-      height: 52,
+      height: 44,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         children: <Widget>[
           _chip('모든 시대', null, Theme.of(context).colorScheme.primary),
           for (final Era era in widget.catalog.eras)
@@ -215,7 +218,20 @@ class _OrderGamePageState extends State<OrderGamePage> {
     );
   }
 
+  // 남은 높이를 5칸으로 나눠 스크롤 없이 모든 보기가 보이게 한다.
   Widget _list(Color color) {
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints box) {
+        final double extent = ((box.maxHeight - 4) / _items.length).clamp(
+          44.0,
+          68.0,
+        );
+        return _reorderList(color, extent);
+      },
+    );
+  }
+
+  Widget _reorderList(Color color, double extent) {
     return ReorderableListView.builder(
       buildDefaultDragHandles: false,
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -230,10 +246,11 @@ class _OrderGamePageState extends State<OrderGamePage> {
       itemBuilder: (BuildContext context, int i) {
         final StoryEvent e = _items[i];
         final Era? era = _eraOf[e.id];
-        final Widget card = _card(i, e, era?.color ?? color);
-        return Padding(
+        final Widget card = _card(i, e, era?.color ?? color, extent);
+        return Container(
           key: ValueKey<String>(e.id),
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          height: extent,
+          padding: const EdgeInsets.symmetric(vertical: 3),
           child: _checked
               ? card
               : ReorderableDelayedDragStartListener(index: i, child: card),
@@ -242,7 +259,8 @@ class _OrderGamePageState extends State<OrderGamePage> {
     );
   }
 
-  Widget _card(int i, StoryEvent e, Color eraColor) {
+  Widget _card(int i, StoryEvent e, Color eraColor, double extent) {
+    final bool small = extent < 56;
     final bool right = _checked && _answer[i].id == e.id;
     final Color border = !_checked
         ? Colors.black12
@@ -264,11 +282,11 @@ class _OrderGamePageState extends State<OrderGamePage> {
             ? () => showEventSheet(context, widget.catalog, e)
             : null,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 10, 4, 10),
+          padding: const EdgeInsets.fromLTRB(10, 0, 4, 0),
           child: Row(
             children: <Widget>[
               CircleAvatar(
-                radius: 15,
+                radius: small ? 13 : 15,
                 backgroundColor: _checked ? border : eraColor.withAlpha(40),
                 foregroundColor: _checked ? Colors.white : Colors.black87,
                 child: Text(
@@ -279,17 +297,20 @@ class _OrderGamePageState extends State<OrderGamePage> {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
                       e.title,
-                      style: const TextStyle(
-                        fontSize: 16,
+                      maxLines: _checked || small ? 1 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: small ? 15 : 16,
                         fontWeight: FontWeight.bold,
+                        height: 1.2,
                       ),
                     ),
                     if (_checked) ...<Widget>[
-                      const SizedBox(height: 2),
                       Text(
                         <String>[
                           if (!right) '정답: ${answerPos + 1}번째',
@@ -299,8 +320,11 @@ class _OrderGamePageState extends State<OrderGamePage> {
                           else if (e.refs.isNotEmpty)
                             e.refs.first,
                         ].join(' · '),
-                        style: const TextStyle(
-                          fontSize: 13,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: small ? 12 : 13,
+                          height: 1.2,
                           color: Colors.black54,
                         ),
                       ),
@@ -338,7 +362,7 @@ class _OrderGamePageState extends State<OrderGamePage> {
         child: FilledButton(
           onPressed: _check,
           style: FilledButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 14),
+            padding: const EdgeInsets.symmetric(vertical: 10),
           ),
           child: const Text('정답 확인', style: TextStyle(fontSize: 16)),
         ),
@@ -355,7 +379,7 @@ class _OrderGamePageState extends State<OrderGamePage> {
                 _revealed = true;
               }),
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding: const EdgeInsets.symmetric(vertical: 10),
               ),
               child: const Text('정답 순서 보기'),
             ),
@@ -366,7 +390,7 @@ class _OrderGamePageState extends State<OrderGamePage> {
           child: FilledButton(
             onPressed: () => setState(_newRound),
             style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              padding: const EdgeInsets.symmetric(vertical: 10),
             ),
             child: const Text('다음 문제', style: TextStyle(fontSize: 16)),
           ),

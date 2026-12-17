@@ -111,6 +111,7 @@ class _MainShellState extends State<MainShell> {
           ],
         ),
         bottomNavigationBar: NavigationBar(
+          height: 64,
           selectedIndex: _index,
           onDestinationSelected: _select,
           destinations: const <NavigationDestination>[

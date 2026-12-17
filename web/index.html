@@ -31,6 +31,21 @@
 
   <title>성경 연대기</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    카카오톡 안의 브라우저로 열리면 휴대폰의 기본 브라우저로 다시 엽니다.
+    (아이폰은 사파리, 안드로이드는 기본으로 정한 브라우저)
+    밖으로 열리지 않으면 지금 화면에서 그대로 앱을 띄웁니다.
+  -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      if (/KAKAOTALK/i.test(ua)) {
+        location.href = 'kakaotalk://web/openExternal?url=' +
+            encodeURIComponent(location.href);
+      }
+    })();
+  </script>
 </head>
 <body>
   <!--

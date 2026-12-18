@@ -281,14 +281,18 @@ class _OrderGamePageState extends State<OrderGamePage> {
         onTap: _checked
             ? () => showEventSheet(context, widget.catalog, e)
             : null,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 0, 4, 0),
+        child: Container(
+          // 왼쪽 띠: 시대 색
+          decoration: BoxDecoration(
+            border: Border(left: BorderSide(color: eraColor, width: 6)),
+          ),
+          padding: const EdgeInsets.fromLTRB(8, 0, 4, 0),
           child: Row(
             children: <Widget>[
               CircleAvatar(
                 radius: small ? 13 : 15,
-                backgroundColor: _checked ? border : eraColor.withAlpha(40),
-                foregroundColor: _checked ? Colors.white : Colors.black87,
+                backgroundColor: eraColor,
+                foregroundColor: Colors.white,
                 child: Text(
                   '${i + 1}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
@@ -310,6 +314,17 @@ class _OrderGamePageState extends State<OrderGamePage> {
                         height: 1.2,
                       ),
                     ),
+                    if (!_checked && _era == null && era != null)
+                      Text(
+                        era.name,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: small ? 12 : 13,
+                          height: 1.2,
+                          color: eraColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     if (_checked) ...<Widget>[
                       Text(
                         <String>[
